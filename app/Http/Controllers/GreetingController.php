@@ -21,30 +21,26 @@ class GreetingController extends Controller
     {
         // ① リクエストから名前を取得
         $name = $request->input('name');
+            // 名前が空の場合はデフォルト値を使用
+            if (empty($name)) {
+                $name = 'ゲスト';
+            }
          $hour = now()->hour;
 
-    if ($hour < 12) {
-        $greeting = 'おはようございます';
-    } elseif ($hour < 18) {
-        $greeting = 'こんにちは';
-    } else {
-        $greeting = 'こんばんは';
+        if ($hour < 12) {
+            $greeting = 'おはようございます';
+        } elseif ($hour < 18) {
+            $greeting = 'こんにちは';
+        } else {
+            $greeting = 'こんばんは';
+        }
+
+        return view('greeting.result', [
+            'name' => $name,
+            'greeting' => $greeting
+        ]);
     }
 
-    return view('greeting.result', [
-        'name' => $name,
-        'greeting' => $greeting
-    ]);
-}
 
-
-         // 名前が空の場合はデフォルト値を使用
-    if (empty($name)) {
-        $name = 'ゲスト';
-    }
-
-        // ② ビューにデータを渡して表示
-        return view('greeting.result', ['name' => $name]);
-    }
 }
 
